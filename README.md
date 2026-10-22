@@ -6,7 +6,7 @@
 
 ## Что нужно
 
-- **Node.js 26** (npm ставится вместе с ним). Node.js 24.11 и новее тоже подходит.
+- **Node.js, текущая LTS-версия** (npm ставится вместе с ним). Минимальная версия 24.11.
 - Git
 
 ### Установка Node.js
@@ -22,7 +22,7 @@
   nvm use 26.12.1
   ```
 
-  Последнюю версию 26.x можно найти на [nodejs.org](https://nodejs.org/en/about/previous-releases).
+  Номер последней LTS-версии можно найти на [nodejs.org](https://nodejs.org/en/about/previous-releases).
 
 **macOS / Linux**: с [nvm](https://github.com/nvm-sh/nvm) выполните в папке проекта (версия берётся из `.nvmrc`):
 
