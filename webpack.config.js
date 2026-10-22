@@ -1,105 +1,120 @@
-const path = require('path');
-const HtmlWebpackPlugin = require('html-webpack-plugin');
-const MiniCssExtractPlugin = require('mini-css-extract-plugin');
-const CopyWebpackPlugin = require('copy-webpack-plugin');
+const path = require('path')
+const HtmlWebpackPlugin = require('html-webpack-plugin')
+const MiniCssExtractPlugin = require('mini-css-extract-plugin')
+const CssMinimizerPlugin = require('css-minimizer-webpack-plugin')
+const CopyWebpackPlugin = require('copy-webpack-plugin')
 
-module.exports = {
-  // Входной файл
-  entry: [
-    './src/js/index.js'
-  ],
+module.exports = (env, argv) => {
+  const isProduction = argv.mode === 'production'
 
-  // Выходной файл
-  output: {
-    filename: './js/bundle.js',
-    path: path.resolve(__dirname, 'dist') // Add output path
-  },
+  return {
+    // Entry file
+    entry: './src/js/index.js',
 
-  // Source maps для удобства отладки
-  devtool: "source-map",
+    // Output files
+    output: {
+      filename: 'js/bundle.js',
+      path: path.resolve(__dirname, 'dist'),
+      // Delete old files from dist before each build
+      clean: true
+      // publicPath is left at its default ('auto'): asset URLs are relative,
+      // so the site also works from a subfolder, e.g. https://USER.github.io/REPO/
+    },
 
-  module: {
-    rules: [
-      // Транспилируем js с babel
-      {
-        test: /\.js$/,
-        include: path.resolve(__dirname, 'src/js'),
-        exclude: /node_modules/,
-        use: {
-          loader: 'babel-loader',
-          options: {
-            presets: ['@babel/preset-env'],
+    // Source maps for easier debugging
+    devtool: isProduction ? 'source-map' : 'eval-cheap-module-source-map',
+
+    module: {
+      rules: [
+        // Transpile js with babel (settings are in babel.config.json)
+        {
+          test: /\.js$/,
+          include: path.resolve(__dirname, 'src/js'),
+          use: 'babel-loader'
+        },
+
+        // Compile SCSS to CSS
+        {
+          test: /\.s[ac]ss$/i,
+          use: [
+            MiniCssExtractPlugin.loader, // Extract css to separate file
+            'css-loader', // Resolves @import and url() in CSS
+            'postcss-loader', // Adds vendor prefixes to CSS rules (autoprefixer)
+            'sass-loader' // Compiles Sass to CSS
+          ]
+        },
+
+        // Plain CSS, e.g. from packages: import 'swiper/css', normalize.css
+        {
+          test: /\.css$/i,
+          use: [MiniCssExtractPlugin.loader, 'css-loader', 'postcss-loader']
+        },
+
+        // Include fonts from css
+        {
+          test: /\.(eot|ttf|otf|woff|woff2)$/i,
+          type: 'asset/resource',
+          generator: {
+            filename: 'fonts/[name][ext]'
+          }
+        },
+
+        // Include images from css
+        {
+          test: /\.(svg|png|jpe?g|gif|webp|avif|ico)$/i,
+          type: 'asset/resource',
+          generator: {
+            filename: 'static/[name][ext]'
           }
         }
-      },
-
-      // Компилируем SCSS в CSS
-      {
-        test: /\.scss$/,
-        use: [
-          MiniCssExtractPlugin.loader, // Extract css to separate file
-          'css-loader', // translates CSS into CommonJS
-          'postcss-loader', // parse CSS and add vendor prefixes to CSS rules
-          'sass-loader', // compiles Sass to CSS, using Node Sass by default
-        ],
-      },
-
-      // Подключаем шрифты из css
-      {
-        test: /\.(eot|ttf|woff|woff2)$/,
-        type: 'asset/resource',
-        generator: {
-          filename: 'fonts/[name][ext]'
-        }
-      },
-
-      // Подключаем картинки из css
-      {
-        test: /\.(svg|png|jpg|jpeg|webp)$/,
-        type: 'asset/resource',
-        generator: {
-          filename: 'static/[name][ext]'
-        }
-      },
-    ],
-  },
-  plugins: [
-    // Подключаем файл html, стили и скрипты встроятся автоматически
-    new HtmlWebpackPlugin({
-      title: 'Webpack 5 Starter',
-      template: './src/index.html',
-      inject: true,
-      minify: {
-        removeComments: true,
-        collapseWhitespace: false,
-      }
-    }),
-
-    // Кладем стили в отдельный файлик
-    new MiniCssExtractPlugin({
-      filename: 'style.css',
-    }),
-
-    // Копируем картинки
-    new CopyWebpackPlugin({
-      patterns: [
-        {
-          from: './src/img',
-          to: 'img',
-        },
       ]
-    })
-  ],
-  devServer: {
-    static: path.join(__dirname, 'dist'), // Updated from contentBase
-    compress: true,
-    port: 9000,
-    hot: true, // Enable Hot Module Replacement
-    watchFiles: {
-      paths: ['src/**/*'], // Watch for changes in source files
     },
-    client: {
-      overlay: true // Show errors and warnings in the browser
+
+    plugins: [
+      // Include html file, styles and scripts will be automatically injected
+      new HtmlWebpackPlugin({
+        title: 'Webpack 5 Starter',
+        template: './src/index.html',
+        inject: true,
+        minify: {
+          removeComments: true,
+          collapseWhitespace: false
+        }
+      }),
+
+      // Extract styles to a separate file
+      new MiniCssExtractPlugin({
+        filename: 'style.css'
+      }),
+
+      // Copy images used in HTML (<img src="./img/...">)
+      new CopyWebpackPlugin({
+        patterns: [
+          {
+            from: './src/img',
+            to: 'img',
+            noErrorOnMissing: true
+          }
+        ]
+      })
+    ],
+
+    optimization: {
+      // '...' keeps the default JS minifier, then CSS is minified too
+      minimizer: ['...', new CssMinimizerPlugin()]
+    },
+
+    // Dev server (npm start). Files are served from memory, not from dist
+    devServer: {
+      port: 9000,
+      open: true, // Open the browser automatically
+      compress: true,
+      hot: true, // Update styles without reloading the page
+      static: false, // Everything comes from the webpack build
+      watchFiles: ['src/**/*.html'], // Reload the page when html changes
+      client: {
+        overlay: true // Show errors and warnings in the browser
+      }
     }
-  },
-};
+  }
+}

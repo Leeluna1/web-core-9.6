@@ -1,98 +1,213 @@
-# Урок 8.5. Задание: Как начать
+# Урок 8.5. Задание: как начать
 
-Чтобы начать, клонируйте репозиторий `https://github.com/Habsida-Projects/webpack-static-template-ru` (`git clone https://github.com/Habsida-Projects/webpack-static-template-ru.git`).
+Чтобы начать, клонируйте репозиторий: `git clone https://github.com/Habsida-Projects/webpack-static-template-ru.git`. Установка и команды описаны в [README](README.md).
 
-В репозитории уже настроены:  
-- **webpack**  
-- **autoprefixer**  
-- **scss-loader**  
+В репозитории уже настроены:
 
-[Что такое webpack?](https://medium.com/devschacht/aggelos-arvanitakis-an-introduction-to-webpack-s-philosophy-d12415cc8594)  
-[Документация по webpack](https://medium.com/nuances-of-programming/%D0%B2%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5-%D0%B2-webpack-%D0%B4%D0%BB%D1%8F-%D0%BD%D0%BE%D0%B2%D0%B8%D1%87%D0%BA%D0%BE%D0%B2-6cafbf562386)
+- webpack
+- Sass (SCSS)
+- autoprefixer
+- Babel
 
----
+[Что такое webpack?](https://www.freecodecamp.org/news/an-intro-to-webpack-what-it-is-and-how-to-use-it-8304ecdc3c60/) (на английском)
+
+[Документация webpack](https://webpack.js.org/) (на английском)
 
 ### Что такое Autoprefixer?
 
-Autoprefixer — это инструмент, который автоматически добавляет вендорные префиксы к CSS-свойствам.  
-[Посмотреть в действии](https://autoprefixer.github.io/ru/).
+Autoprefixer автоматически добавляет к CSS-свойствам вендорные префиксы.
 
----
+[Посмотреть, как он работает](https://autoprefixer.github.io/).
 
-### Как начать разработку?
+## С чего начать разработку?
 
-Ранее вы писали HTML в файле `index.html`, а CSS — в `style.css`, который подключали на страницу с помощью тега `<link>`.
+Раньше вы писали HTML в файле `index.html`, а CSS в файле `style.css` и подключали стили к странице тегом link.
 
-Теперь всё работает так же, но webpack сам связывает стили со страницей. Вы указываете точку входа, он проходит по всем импортам из этой точки, компилирует их в один файл и подключает его к странице.  
+Сейчас всё работает так же, только стили и скрипты к странице подключает webpack. Вы указываете точку входа, webpack проходит по всем импортам от неё, собирает их в один файл и подключает его к странице.
 
-То же самое происходит с JS-файлами: Webpack берет файл, являющийся точкой входа, проходит по всем импортам и компилирует их в один файл.
+- Точка входа для **JS**: `src/js/index.js`.
+- Точка входа для **стилей**: `src/scss/style.scss`.
+- HTML лежит в `src/index.html`.
 
-- **Точка входа для SCSS** — `src/scss/style.scss`.  
-Чтобы добавить файл в сборку, укажите в `src/scss/style.scss`:  
-```css
-@import './path/to/filename.scss';
+## Как разбить SCSS на файлы?
+
+Разбивайте по БЭМ-блокам: один файл на блок, в папке `src/scss/blocks/`. Имя файла начинается с `_` (такой файл называется _partial_): `_menu.scss`, `_header.scss`.
+
+Подключите каждый блок в точке входа `src/scss/style.scss` через `@use`:
+
+```scss
+// src/scss/style.scss
+@use 'fonts';
+@use 'blocks/page';
+@use 'blocks/menu';
 ```
-> P.S. Если внутри импортированного файла есть другие импорты, webpack также их включит.
 
----
+Путь пишется без `_` и без `.scss`.
 
-### Как разделить CSS на файлы?
+### Переменные подключаются через `@use` в каждом файле
 
-Разделяйте на основе БЭМ-блоков: один файл - один блок.
+Общие переменные лежат в `src/scss/_variables.scss`. Переменная, подключённая в `style.scss`, **не видна** в файлах блоков: `@use` действует только в том файле, где он написан. Поэтому каждый блок, которому нужны переменные, подключает их сам:
 
-- **Точка входа для JS** — `src/js/index.js`.  
-Чтобы добавить файл в сборку, укажите в `src/js/index.js`:  
+```scss
+// src/scss/blocks/_menu.scss
+@use '../variables' as vars;
+
+.menu {
+  background: vars.$background;
+
+  &__item {
+    &--active {
+      color: vars.$accent;
+    }
+  }
+}
+```
+
+Если забыть строку с `@use`, сборка упадёт с ошибкой `Undefined variable`.
+
+> В старых руководствах встречается `@import`. В Sass он устарел и будет удалён, поэтому используйте `@use`.
+
+### Пути в `url()`
+
+Пути в `url()` считаются от **`src/scss/style.scss`**, даже в файле блока. Например, фоновая картинка из `src/img/hero.jpg` всегда пишется так:
+
+```scss
+// src/scss/blocks/_hero.scss
+.hero {
+  background-image: url('../img/hero.jpg');
+}
+```
+
+Картинки и шрифты, которые используются в стилях, webpack сам копирует в сборку.
+
+## Как разбить JS на файлы?
+
+Чтобы добавить файл в сборку, импортируйте его в `src/js/index.js`:
+
 ```js
-import fileName from './path/to/filename';
+import { myVariable } from './path/to/filename'
 ```
 
-В импортируемом файле нужно экспортировать функции/переменные и т. д.:
+В другом файле (который вы импортируете) экспортируйте функции, переменные и так далее:
+
 ```js
-export const myVariable = 'Block 7';
+export const myVariable = 'Block 7'
 ```
-[Импорты и экспорты](https://learn.javascript.ru/import-export)
 
-> P.S. Если внутри импортированного файла есть другие импорты, webpack также их включит.
+[Модули, экспорт и импорт](https://learn.javascript.ru/import-export)
 
----
+P.S. Если в файле, который уже импортирован в `src/js/index.js`, написать ещё один `import`, webpack тоже включит его в сборку.
 
-### Куда помещать изображения?
+## Библиотеки со своим CSS (на примере Swiper)
 
-Добавляйте изображения в папку `src/img` и указывайте путь в HTML как `./img/...`.
+В JS можно импортировать и файлы `.scss`, и обычные `.css`. Многие библиотеки поставляют обычный CSS, который подключается именно так.
 
----
+1. Установите библиотеку:
 
-### Как посмотреть результат?
+   ```bash
+   npm install swiper
+   ```
 
-После сборки webpack помещает все файлы в папку `dist`.
+2. Добавьте разметку. Классы `swiper`, `swiper-wrapper` и `swiper-slide` обязательны, а рядом с ними можно ставить свои БЭМ-классы:
 
-Чтобы посмотреть проект, откройте файл `dist/index.html` в браузере.  
-Также вы можете проверить скомпилированные JS-файлы в папке `dist/js` и CSS-файлы в папке `dist/css`.
+   ```html
+   <div class="brands__swiper swiper">
+     <div class="swiper-wrapper">
+       <div class="brands__item swiper-slide">Lenovo</div>
+       <div class="brands__item swiper-slide">Samsung</div>
+       <div class="brands__item swiper-slide">Apple</div>
+     </div>
+     <div class="swiper-pagination"></div>
+   </div>
+   ```
 
----
+3. Импортируйте в `src/js/index.js` Swiper, его стили и нужные модули. В ядро не входят дополнительные модули, например пагинация: модуль **и** его CSS импортируются отдельно.
+
+   ```js
+   import Swiper from 'swiper'
+   import { Pagination } from 'swiper/modules'
+   import 'swiper/css'
+   import 'swiper/css/pagination'
+
+   // Только на мобильных: решается один раз, при загрузке страницы
+   if (window.matchMedia('(max-width: 767px)').matches) {
+     new Swiper('.brands__swiper', {
+       modules: [Pagination],
+       slidesPerView: 'auto',
+       spaceBetween: 16,
+       pagination: {
+         el: '.swiper-pagination',
+         clickable: true
+       }
+     })
+   }
+   ```
+
+4. Задайте стили для обоих состояний. Когда Swiper запускается, он добавляет класс `swiper-initialized`. Если страницу открыли на широком экране, Swiper не запускается: слайды остаются в стандартном flex-ряду Swiper и выходят за край. Расставьте их сами на **`.swiper-wrapper`** (слайды лежат в нём, а не прямо в `.brands__swiper`):
+
+   ```scss
+   // src/scss/blocks/_brands.scss
+   .brands__item {
+     width: 240px; // ширина слайда, пока работает Swiper
+   }
+
+   // Swiper не запущен (страницу открыли на широком экране)
+   .brands__swiper:not(.swiper-initialized) {
+     .swiper-wrapper {
+       display: grid;
+       grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+       gap: 16px;
+     }
+
+     .brands__item {
+       width: auto;
+     }
+
+     .swiper-pagination {
+       display: none;
+     }
+   }
+   ```
+
+   Используйте `:not(.swiper-initialized)`, а не медиазапрос `@media`. Swiper решает, запускаться или нет, один раз при загрузке страницы, поэтому раскладка должна следовать этому решению, а не текущей ширине окна. С медиазапросом слайдер, загруженный на мобильном, превратится в сломанную сетку, если расширить окно.
+
+## Куда класть картинки?
+
+Кладите картинки в папку `src/img` и указывайте их в HTML как `./img/...`:
+
+```html
+<img src="./img/logo.svg" alt="Логотип" />
+```
+
+Всегда начинайте путь с `./`, а не с `/`. Пути, которые начинаются с `/`, ломаются на GitHub Pages.
+
+## Как посмотреть результат?
+
+Во время разработки запускайте `npm start`: сайт откроется по адресу http://localhost:9000 и будет обновляться при каждом сохранении.
+
+`npm run build` складывает готовый сайт в папку `dist`:
+
+- `dist/index.html`
+- `dist/js/bundle.js`: весь ваш JS
+- `dist/style.css`: все ваши стили
+- `dist/img`, `dist/fonts`, `dist/static`: картинки и шрифты
 
 ## Вопросы
 
 ### Почему точка входа именно `src/js/index.js`?
 
-Потому что мы указали это [здесь](https://github.com/Habsida-Projects/webpack-static-template-ru/blob/4bcd1091fd5988724f8a5989b4d9c9cf9c08afda/webpack.config.js#L9).  
-Вы можете поменять точку входа и переименовать/поменять файлы и посмотреть что произойдет.
+Потому что она указана в опции `entry` в [webpack.config.js](webpack.config.js).
 
----
+Поменяйте точку входа и переименуйте файлы, чтобы посмотреть, что получится.
 
-### Почему точка входа для SCSS — `src/scss/style.scss`?
+### Почему точка входа для SCSS именно `src/scss/style.scss`?
 
-Потому что мы [импортировали](https://github.com/Habsida-Projects/webpack-static-template-ru/blob/4bcd1091fd5988724f8a5989b4d9c9cf9c08afda/src/js/index.js#L1) этот файл в JS.
+Потому что этот файл импортируется в точке входа JS, [src/js/index.js](src/js/index.js).
 
----
+### Как webpack понимает, что делать с импортами `*.scss` и `*.css`?
 
-### Как webpack понимает, что делать с `*.scss`?
-
-Это указано в [конфигурации](https://github.com/Habsida-Projects/webpack-static-template-ru/blob/4bcd1091fd5988724f8a5989b4d9c9cf9c08afda/webpack.config.js#L36).  
-Так же обрабатываются [изображения](https://github.com/Habsida-Projects/webpack-static-template-ru/blob/4bcd1091fd5988724f8a5989b4d9c9cf9c08afda/webpack.config.js#L56) и [шрифты](https://github.com/Habsida-Projects/webpack-static-template-ru/blob/4bcd1091fd5988724f8a5989b4d9c9cf9c08afda/webpack.config.js#L47).
-
----
+Через раздел `module.rules` в [webpack.config.js](webpack.config.js). Каждое правило говорит, к каким файлам оно применяется (`test`) и какие загрузчики (loaders) их обрабатывают. Для SCSS, обычного CSS, шрифтов и картинок есть отдельные правила.
 
 ### Нужно ли настраивать Autoprefixer?
 
-Нет, мы уже [сделали это](https://github.com/Habsida-Projects/webpack-static-template-ru/blob/4bcd1091fd5988724f8a5989b4d9c9cf9c08afda/package.json#L52) за вас.
+Нет. Он уже настроен в разделе `postcss` файла [package.json](package.json), а поддерживаемые браузеры перечислены там же, в `browserslist`.
