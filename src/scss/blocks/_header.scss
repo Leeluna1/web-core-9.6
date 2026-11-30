@@ -1,0 +1,72 @@
+@use '../variables' as *;
+
+.header {
+  background-color: $color-white;
+  border-bottom: 1px solid $color-light-green;
+
+  &__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 88px;
+    padding: 0 16px;
+  }
+
+  &__left,
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__middle {
+    display: none;
+  }
+
+  &__divider {
+    width: 2px;
+    height: 32px;
+    border-radius: 1px;
+    background-color: $color-border;
+  }
+
+  &__left > &__divider {
+    display: none;
+  }
+    @media (min-width: 768px) {
+    &__container {
+      padding: 0 24px;
+    }
+
+    &__middle {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-left: auto;
+      margin-right: 16px;
+    }
+
+    &__left > &__divider {
+      display: block;
+    }
+  }
+
+  @media (min-width: 1440px) {
+    display: none;
+  }
+
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    background-color: transparent;
+  }
+
+  img {
+    display: block;
+  }
+}

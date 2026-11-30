@@ -1,0 +1,38 @@
+@use '../variables' as *;
+
+.nav {
+  padding-left: 16px;
+
+  &__list {
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    gap: 16px;
+  }
+
+  &__item {
+    a {
+      display: block;
+      padding: 10px 12px;
+      border: 2px solid transparent;
+      border-radius: 6px;
+      color: $color-gray;
+      white-space: nowrap;
+    }
+
+    &--active > a {
+      border-color: $color-light-green;
+      background-color: $color-white;
+    }
+  }
+    @media (min-width: 1440px) {
+    padding: 0 32px;
+
+    &__list {
+      flex-wrap: wrap;
+      overflow: visible;
+      gap: 8px;
+    }
+  }
+  
+}

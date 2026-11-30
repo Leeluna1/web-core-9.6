@@ -1,0 +1,49 @@
+@use '../variables' as *;
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0;
+
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  &__blue-line {
+    width: 4px;
+    height: 40px;
+    background-color: $color-accent;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+  }
+
+  &__actions {
+    display: none;
+  }
+    @media (min-width: 1440px) {
+    margin: 42px 0 8px;
+    gap: 28px;
+    padding-right: 32px;
+
+    &__actions {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      margin-left: auto;
+
+      button {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border: none;
+        background-color: transparent;
+        font-size: 16px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+    }
+  }
+}

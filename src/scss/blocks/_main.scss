@@ -1,0 +1,78 @@
+@use '../variables' as *;
+
+.main {
+  width: 100%;
+  min-width: 0;
+}
+
+.main-content {
+  margin-top: 24px;
+}
+
+.article {
+  padding: 0 16px;
+  font-size: 14px;
+  line-height: 18px;
+
+  &__one {
+    margin: 0;
+  }
+
+  &__two,
+  &__three {
+    display: none;
+  }
+
+  &__details {
+    margin: 16px 0;
+  }
+}
+
+.arrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  font-size: 16px;
+}
+
+.main-image {
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+@media (min-width: 1440px) {
+  .main {
+    flex: 1;
+  }
+
+  .main-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 32px;
+    padding: 0 32px 48px;
+  }
+
+  .article {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+
+    &__three {
+      display: block;
+    }
+  }
+
+  .main-image {
+    flex: 1;
+    min-width: 0;
+
+    img {
+      border-radius: 6px;
+    }
+  }
+}

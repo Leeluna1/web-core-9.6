@@ -1,0 +1,73 @@
+@use '../variables' as *;
+
+.sidebar {
+  display: none;
+  width: 320px;
+  flex-shrink: 0;
+  min-height: 100vh;
+  background-color: $color-white;
+  padding: 30px 24px 32px;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  &__burger {
+    display: none;
+  }
+
+  &__search {
+    margin-left: auto;
+  }
+
+  button {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    transition: opacity 0.3s ease;
+
+    &:hover {
+      opacity: 0.5;
+    }
+  }
+
+  &__footer {
+    margin-top: 240px;
+  }
+
+  &__buttons {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  &__email {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 12px;
+  }
+
+  &__number {
+    display: block;
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  &__languages {
+    display: flex;
+    gap: 8px;
+    margin-top: 40px;
+
+    a:hover {
+      color: $color-gray;
+    }
+  }
+
+  @media (min-width: 1440px) {
+    display: flex;
+    flex-direction: column;
+  }
+}

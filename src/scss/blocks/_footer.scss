@@ -1,0 +1,29 @@
+@use '../variables' as *;
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 32px;
+  border-top: 1px solid $color-light-green;
+  color: $color-gray;
+  font-size: 14px;
+  line-height: 16px;
+
+  &__copyright {
+    margin: 0;
+    flex: 1;
+  }
+
+  &__policy {
+    flex: 1;
+    text-align: center;
+  }
+
+  &__disclaimer {
+    margin: 0;
+    flex: 1;
+    text-align: right;
+  }
+}
