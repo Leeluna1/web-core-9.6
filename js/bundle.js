@@ -1,0 +1,2 @@
+!function(){"use strict";const e=document.querySelector(".brands .details__expand"),n=document.querySelector(".brands .grid-container");document.querySelector(".brands .details__expand span"),document.querySelector(".brands .details__img"),e.addEventListener("click",function(){n.classList.toggle("grid-container--expanded")})}();
+//# sourceMappingURL=bundle.js.map
