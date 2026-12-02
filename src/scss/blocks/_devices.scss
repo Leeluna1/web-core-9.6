@@ -10,11 +10,7 @@
     font-size: 16px;
     font-weight: 400;
     color: $color-gray;
-    background: linear-gradient(
-      to right,
-      $color-background,
-      $color-white
-    );
+    background: linear-gradient(to right, $color-background, $color-white);
   }
 
   &__list {
@@ -22,6 +18,12 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 32px;
     padding: 24px 32px;
+
+    &--expanded {
+      .devices__item:nth-child(n + 5) {
+        display: block;
+      }
+    }
   }
 
   &__item {
@@ -29,6 +31,10 @@
     background-color: $color-white;
     border: 1px solid $color-border;
     border-radius: 6px;
+
+    &:nth-child(n + 5) {
+      display: none;
+    }
 
     a {
       display: flex;

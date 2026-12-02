@@ -76,3 +76,21 @@
     }
   }
 }
+.article {
+  &__three {
+    display: none;
+  }
+
+  &--expanded {
+    .article__two,
+    .article__three {
+      display: block;
+    }
+  }
+}
+
+.arrow {
+  img {
+    transition: transform 0.3s ease;
+  }
+}

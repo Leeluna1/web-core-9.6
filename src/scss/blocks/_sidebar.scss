@@ -71,3 +71,39 @@
     flex-direction: column;
   }
 }
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0.8);
+  z-index: 999;
+
+  &--active {
+    display: block;
+  }
+}
+
+@media (max-width: 1439px) {
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 320px;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 1000;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+
+    &--open {
+      transform: translateX(0);
+      box-shadow: 16px 0 52px rgba(14, 24, 80, 0.2);
+    }
+
+    &__burger {
+      display: block;
+    }
+  }
+}

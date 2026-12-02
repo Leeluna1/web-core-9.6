@@ -50,6 +50,7 @@
   align-items: center;
   gap: 8px;
   padding: 0 32px;
+  
 
   &__expand {
     padding: 0;
@@ -59,4 +60,9 @@
     font-size: 16px;
     font-weight: 500;
   }
+
+  &__img {
+   padding-right: 2px;
+    transition: transform 0.3s ease;
+}
 }
