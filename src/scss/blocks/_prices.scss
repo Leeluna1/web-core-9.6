@@ -1,54 +1,79 @@
 @use '../variables' as *;
 
 .prices {
-  padding-bottom: 48px;
+  padding-bottom: 24px;
   border-top: 1px solid $color-light-green;
 
   &__title {
     margin: 0;
-    padding: 16px 32px;
+    padding: 16px;
     font-size: 16px;
     font-weight: 400;
     color: $color-gray;
-    background: linear-gradient(
-      to right,
-      $color-background,
-      $color-white
-    );
+    background: linear-gradient(to right, $color-background, $color-white);
   }
 
   &__container {
-    padding: 24px 32px 0;
+    min-width: 0;
   }
 
-  &__table {
-    width: 100%;
-    border-collapse: collapse;
+  &__header {
+    display: none;
+  }
+
+  &__swiper {
+    padding: 16px 0 40px;
+  }
+
+  &__list {
+    display: flex;
+  }
+
+  &__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 260px;
+    height: 200px;
+    flex-shrink: 0;
+    padding: 16px;
+    background-color: $color-white;
+    border-radius: 6px;
     font-size: 14px;
+  }
 
-    th {
-      padding: 16px 24px;
-      text-align: left;
-      font-weight: 500;
+  &__service,
+  &__cost,
+  &__time {
+    &::before {
+      display: block;
+      margin-bottom: 4px;
       color: $color-gray;
+      font-size: 14px;
     }
+  }
 
-    td {
-      padding: 16px 24px;
-      background-color: $color-white;
-      border-bottom: 1px solid $color-border;
-    }
+  &__service::before {
+    content: 'Ремонтные услуги';
+  }
 
-    tr:last-child td {
-      border-bottom: none;
-    }
+  &__cost::before {
+    content: 'Цена';
+  }
 
-    td:last-child {
-      text-align: right;
-    }
+  &__time::before {
+    content: 'Срок';
+  }
+
+  &__time {
+    margin-top: auto;
   }
 
   &__order {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
     display: inline-flex;
     align-items: center;
     justify-content: space-between;
@@ -63,27 +88,121 @@
     font-weight: 700;
 
     &::after {
-      content: "›";
+      content: '›';
       font-size: 22px;
     }
   }
 
   &__description {
     max-width: 420px;
-    margin: 32px 0 16px;
+    margin: 16px 16px;
     font-size: 14px;
     line-height: 20px;
   }
 
   &__offer {
+    display: block;
+    margin: 0 16px;
     font-size: 16px;
     font-weight: 500;
 
     &::after {
-      content: "›";
+      content: '›';
       color: $color-pink;
       margin-left: 8px;
       font-size: 22px;
+    }
+  }
+
+  .swiper-pagination-bullet {
+    background-color: #dddddd;
+    opacity: 1;
+  }
+
+  .swiper-pagination-bullet-active {
+    background-color: #b5b6bc;
+  }
+
+  // Десктопная версия
+
+  @media (min-width: 1366px) {
+    padding-bottom: 48px;
+
+    &__title {
+      padding: 16px 32px;
+    }
+
+    &__container {
+      padding: 24px 32px 0;
+    }
+
+    &__header,
+    &__item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 120px 120px 119px;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 24px;
+    }
+
+    &__header {
+      color: $color-gray;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    &__swiper {
+      padding: 0;
+    }
+
+    &__list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    &__item {
+      width: 100%;
+      height: auto;
+      min-height: 64px;
+      border-radius: 0;
+      border-bottom: 1px solid $color-border;
+
+      &:first-child {
+        border-radius: 6px 6px 0 0;
+      }
+
+      &:last-child {
+        border-bottom: none;
+        border-radius: 0 0 6px 6px;
+      }
+    }
+
+    &__service,
+    &__cost,
+    &__time {
+      &::before {
+        display: none;
+      }
+    }
+
+    &__time {
+      margin-top: 0;
+    }
+
+    &__order {
+      position: static;
+    }
+
+    &__description {
+      margin: 32px 0 16px;
+    }
+
+    &__offer {
+      margin: 0;
+    }
+
+    .swiper-pagination {
+      display: none;
     }
   }
 }

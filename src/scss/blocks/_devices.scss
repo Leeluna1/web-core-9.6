@@ -1,39 +1,38 @@
 @use '../variables' as *;
 
 .devices {
-  padding-bottom: 48px;
+  padding-bottom: 24px;
   border-top: 1px solid $color-light-green;
 
   &__title {
     margin: 0;
-    padding: 16px 32px;
+    padding: 16px;
     font-size: 16px;
     font-weight: 400;
     color: $color-gray;
     background: linear-gradient(to right, $color-background, $color-white);
   }
 
-  &__list {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 32px;
-    padding: 24px 32px;
+  &__swiper {
+    padding: 16px 0 40px;
+  }
 
-    &--expanded {
-      .devices__item:nth-child(n + 5) {
-        display: block;
-      }
-    }
+  &__list {
+    display: flex;
+    width: 100%;
   }
 
   &__item {
+    width: 240px;
     height: 160px;
+    flex-shrink: 0;
     background-color: $color-white;
     border: 1px solid $color-border;
     border-radius: 6px;
+    transition: border-color 0.3s ease;
 
-    &:nth-child(n + 5) {
-      display: none;
+    &:hover {
+      border-color: $color-pink;
     }
 
     a {
@@ -50,6 +49,56 @@
       width: 40px;
       height: 40px;
       align-self: flex-end;
+    }
+  }
+
+  .swiper-pagination-bullet {
+    background-color: #dddddd;
+    opacity: 1;
+  }
+
+  .swiper-pagination-bullet-active {
+    background-color: #b5b6bc;
+  }
+
+  @media (min-width: 1366px) {
+    padding-bottom: 48px;
+
+    &__title {
+      padding: 16px 32px;
+    }
+
+    &__swiper {
+      padding: 0;
+    }
+
+    &__list {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 240px));
+      column-gap: 32px;
+      row-gap: 16px;
+      padding: 24px 32px;
+      width: 100%;
+      box-sizing: border-box;
+
+      &--expanded {
+        .devices__item:nth-child(n + 5) {
+          display: block;
+        }
+      }
+    }
+
+    &__item {
+      width: 240px;
+      max-width: 100%;
+
+      &:nth-child(n + 5) {
+        display: none;
+      }
+    }
+
+    .swiper-pagination {
+      display: none;
     }
   }
 }

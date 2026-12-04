@@ -14,6 +14,11 @@ body {
 button {
   font-family: inherit;
   cursor: pointer;
+  transition: opacity 0.3s ease;
+
+  &:hover {
+    opacity: 0.7;
+  }
 }
 
 a {
@@ -32,12 +37,13 @@ img {
 }
 
 .page {
+  width: 100%;
   max-width: 1440px;
   min-width: 320px;
   margin: 0 auto;
 
-  @media (min-width: 1440px) {
+  @media (min-width: 1366px) {
     display: flex;
-    align-items: flex-start;
+    align-items: stretch;
   }
 }

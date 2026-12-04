@@ -1,3 +1,7 @@
+import Swiper from 'swiper'
+import { Pagination } from 'swiper/modules'
+import 'swiper/css'
+import 'swiper/css/pagination'
 import '../scss/style.scss'
 const brandsButton = document.querySelector('.brands .details__expand')
 
@@ -51,22 +55,59 @@ articleButton.addEventListener('click', function () {
     articleArrow.style.transform = 'rotate(0deg)'
   }
 })
-const burgerButton = document.querySelector('.header__burger');
-const closeButton = document.querySelector('.sidebar__burger');
-const sidebar = document.querySelector('.sidebar');
-const overlay = document.querySelector('.overlay');
 
-burgerButton.addEventListener('click', function() {
-    sidebar.classList.add('sidebar--open');
-    overlay.classList.add('overlay--active');
-});
+const burgerButton = document.querySelector('.header__burger')
+const closeButton = document.querySelector('.sidebar__burger')
+const sidebar = document.querySelector('.sidebar')
 
-closeButton.addEventListener('click', function() {
-    sidebar.classList.remove('sidebar--open');
-    overlay.classList.remove('overlay--active');
-});
+burgerButton.addEventListener('click', function () {
+  sidebar.classList.add('sidebar--open')
+})
 
-overlay.addEventListener('click', function() {
-    sidebar.classList.remove('sidebar--open');
-    overlay.classList.remove('overlay--active');
-});
+closeButton.addEventListener('click', function () {
+  sidebar.classList.remove('sidebar--open')
+})
+
+if (window.innerWidth < 1366) {
+  new Swiper('.brands__swiper', {
+    modules: [Pagination],
+    loop: true,
+    centeredSlides: false,
+    slidesPerView: 'auto',
+    spaceBetween: 16,
+    slidesOffsetBefore: 16,
+    slidesOffsetAfter: 16,
+    pagination: {
+      el: '.brands .swiper-pagination',
+      clickable: true
+    }
+  })
+
+  new Swiper('.devices__swiper', {
+    modules: [Pagination],
+    loop: true,
+    centeredSlides: false,
+    slidesPerView: 'auto',
+    spaceBetween: 16,
+    slidesOffsetBefore: 16,
+    slidesOffsetAfter: 16,
+    pagination: {
+      el: '.devices .swiper-pagination',
+      clickable: true
+    }
+  })
+
+  new Swiper('.prices__swiper', {
+    modules: [Pagination],
+    loop: true,
+    centeredSlides: false,
+    slidesPerView: 'auto',
+    spaceBetween: 16,
+    slidesOffsetBefore: 16,
+    slidesOffsetAfter: 16,
+    pagination: {
+      el: '.prices .swiper-pagination',
+      clickable: true
+    }
+  })
+}
