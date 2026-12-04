@@ -19,7 +19,7 @@
 
         <div class=header__middle>
 
-          <button class=open-feedback>
+          <button>
             <img src=./img/chat.png alt=chat>
           </button>
 
@@ -42,7 +42,7 @@
 
       </div>
     </header>
-    <div class=overlay></div>
+
     <aside class=sidebar>
 
       <header class=sidebar__header>
@@ -347,63 +347,63 @@
 
         <div class=prices__container>
 
-          <table class=prices__table>
-            <thead>
-              <tr>
-                <th>Ремонтные услуги</th>
-                <th>Цена</th>
-                <th>Срок</th>
-                <th></th>
-              </tr>
-            </thead>
+          <div class=prices__header>
+            <span>Ремонтные услуги</span>
+            <span>Цена</span>
+            <span>Срок</span>
+            <span></span>
+          </div>
 
-            <tbody>
-              <tr>
-                <td>Диагностика</td>
-                <td>Бесплатно</td>
-                <td>30 мин</td>
-                <td>
-                  <button class=prices__order>ЗАКАЗАТЬ</button>
-                </td>
-              </tr>
+          <div class="swiper prices__swiper">
 
-              <tr>
-                <td>Замена дисплея</td>
-                <td>1 000 ₽</td>
-                <td>30–120 мин</td>
-                <td>
-                  <button class=prices__order>ЗАКАЗАТЬ</button>
-                </td>
-              </tr>
+            <div class="prices__list swiper-wrapper">
 
-              <tr>
-                <td>Замена полифонического динамика</td>
-                <td>1 000 ₽</td>
-                <td>30–120 мин</td>
-                <td>
-                  <button class=prices__order>ЗАКАЗАТЬ</button>
-                </td>
-              </tr>
+              <div class="prices__item swiper-slide">
+                <div class=prices__service>Диагностика</div>
+                <div class=prices__cost>Бесплатно</div>
+                <div class=prices__time>30 мин</div>
+                <button class=prices__order>ЗАКАЗАТЬ</button>
+              </div>
 
-              <tr>
-                <td>Тестирование с выдачей технического заключения</td>
-                <td>1 000 ₽</td>
-                <td>30–120 мин</td>
-                <td>
-                  <button class=prices__order>ЗАКАЗАТЬ</button>
-                </td>
-              </tr>
+              <div class="prices__item swiper-slide">
+                <div class=prices__service>Замена дисплея</div>
+                <div class=prices__cost>1 000 ₽</div>
+                <div class=prices__time>30–120 мин</div>
+                <button class=prices__order>ЗАКАЗАТЬ</button>
+              </div>
 
-              <tr>
-                <td>Замена программного обеспечения</td>
-                <td>1 000 ₽</td>
-                <td>30–120 мин</td>
-                <td>
-                  <button class=prices__order>ЗАКАЗАТЬ</button>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+              <div class="prices__item swiper-slide">
+                <div class=prices__service>
+                  Замена полифонического динамика
+                </div>
+                <div class=prices__cost>1 000 ₽</div>
+                <div class=prices__time>30–120 мин</div>
+                <button class=prices__order>ЗАКАЗАТЬ</button>
+              </div>
+
+              <div class="prices__item swiper-slide">
+                <div class=prices__service>
+                  Тестирование с выдачей технического заключения
+                </div>
+                <div class=prices__cost>1 000 ₽</div>
+                <div class=prices__time>30–120 мин</div>
+                <button class=prices__order>ЗАКАЗАТЬ</button>
+              </div>
+
+              <div class="prices__item swiper-slide">
+                <div class=prices__service>
+                  Замена программного обеспечения
+                </div>
+                <div class=prices__cost>1 000 ₽</div>
+                <div class=prices__time>30–120 мин</div>
+                <button class=prices__order>ЗАКАЗАТЬ</button>
+              </div>
+
+            </div>
+
+            <div class=swiper-pagination></div>
+
+          </div>
 
           <p class=prices__description>
             Все цены указаны с учетом НДС. Стоимость ремонта
@@ -419,6 +419,7 @@
         </div>
 
       </section>
+
       <footer class=footer>
 
         <p class=footer__copyright>
